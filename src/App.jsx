@@ -115,6 +115,7 @@ export default function App() {
     P2: '#f97316',
     P3: '#eab308',
     P4: '#22c55e',
+    P5: '#0ea5e9',
     UNKNOWN: '#6b7280',
   };
 
@@ -180,7 +181,7 @@ export default function App() {
                   </div>
 
                   {/* Priority Cards */}
-                  {['P1', 'P2', 'P3', 'P4'].map(p => (
+                  {['P1', 'P2', 'P3', 'P4', 'P5'].map(p => (
                     <div key={p} className="card">
                       <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
                         {p}

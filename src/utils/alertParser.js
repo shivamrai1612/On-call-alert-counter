@@ -1,6 +1,6 @@
-// Extract priority (P1, P2, P3, P4) from alert name
+// Extract priority (P1, P2, P3, P4, P5) from alert name
 export const extractPriority = (alertName) => {
-  const match = alertName.match(/(P[1-4])/i);
+  const match = alertName.match(/(P[1-5])/i);
   return match ? match[1].toUpperCase() : 'UNKNOWN';
 };
 
@@ -46,7 +46,7 @@ export const getAlertStats = (alerts) => {
 
 // Get priority breakdown
 export const getPriorityBreakdown = (alerts) => {
-  const breakdown = { P1: 0, P2: 0, P3: 0, P4: 0, UNKNOWN: 0 };
+  const breakdown = { P1: 0, P2: 0, P3: 0, P4: 0, P5: 0, UNKNOWN: 0 };
 
   for (const alert of alerts) {
     const priority = extractPriority(alert);
@@ -71,6 +71,7 @@ export const generateSummary = (alerts) => {
     `P2 Alerts: ${priorityBreakdown.P2}`,
     `P3 Alerts: ${priorityBreakdown.P3}`,
     `P4 Alerts: ${priorityBreakdown.P4}`,
+    `P5 Alerts: ${priorityBreakdown.P5}`,
     ``,
     `Top Recurring Alerts:`,
     ...topAlerts.map(a => `  ${a.name} — ${a.count}`),
